@@ -40,7 +40,7 @@ async def check_and_notify():
 
 def start_scheduler():
     scheduler = AsyncIOScheduler()
-    scheduler.add_job(check_and_notify, "interval", minutes=1)
+    scheduler.add_job(check_and_notify, "interval", hours=1)
     scheduler.start()
     print("Scheduler iniciado. Se ejecutará cada hora.")
     return scheduler

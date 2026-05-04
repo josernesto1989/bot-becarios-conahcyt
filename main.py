@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from app.database import init_db
 from app.routes.aspirantes import router as aspirantes_router
+from app.routes.auth import router as auth_router
 from app.services.scheduler import start_scheduler
 
 
@@ -20,6 +21,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+app.include_router(auth_router)
 app.include_router(aspirantes_router)
 
 

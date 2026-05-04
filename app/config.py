@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     SCRAPING_URL: str = "https://ejemplo.com/becarios"
     APP_NAME: str = "Bot Becarios CONAHCYT"
 
+    JWT_SECRET_KEY: str = "tu-secret-key-cambiala-en-produccion"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"), 
         env_file_encoding="utf-8",
